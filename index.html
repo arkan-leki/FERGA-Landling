@@ -107,8 +107,35 @@
         ]
       }
     </script>
+
+    <!-- Meta Pixel (Ferga — website conversions).
+         Kept in <head> so PageView fires before a fast bounce. The snippet
+         creates the fbevents.js tag with async=true, so it never blocks paint.
+         The pixel ID is public: it ships in the HTML by design, it is not a secret. -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1149030597998489');
+      fbq('track', 'PageView');
+    </script>
   </head>
   <body class="bg-white text-[#1D2630] antialiased selection:bg-[#FF8C19] selection:text-white">
+    <!-- Meta Pixel fallback for clients with JS disabled. This sits in <body>
+         because <noscript> is not valid inside <head>. -->
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=1149030597998489&amp;ev=PageView&amp;noscript=1"
+        alt=""
+    /></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
